@@ -1,9 +1,9 @@
 # Solutions
 ## Bug 1: Pizzas aren't being displayed after creation
 
-# DEBUGGING
 
-## Going to TRACE FORWARD and see how the thing actually works first and look for any obvious bugs (more syntatic than logic)
+# TRACE FORWARD 
+To see how the thing actually works first and look for any obvious bugs (more syntatic than logic)
 
 #### APP CREATION AND MODELS
 - Looks like config for app is fine except for the secret key; sqlalchemy with sqlite looks fine
@@ -52,5 +52,43 @@ APP CREATION AND MODELS LOOKS OKAY EXCEPT FOR THE SECRET KEY
 - uses name and value fine ^^^^ MUST CHECK THE NAMES LATER BUT WELL DO THAT WHEN ALERTS ARISE IN BACKEND OR SOME
 - loops seem fine
 
+# TRACE BACKWARD
+1. 
+app.py", line 79, in pizza_order_submit
+pizza.toppings.append(PizzaTopping(topping=topping_str))
+|
+TypeError: 'topping' is an invalid keyword argument for PizzaTopping
+- changed for topping_str in ToppingType to for topping_str in toppings_list
+- changed pizza.toppings.append(PizzaTopping(topping=topping_str)) to pizza.toppings.append(PizzaTopping(topping_type=topping_str))
 
+2. 
+app.py", line 84, in pizza_order_submit
+return redirect(url_for('/'))
+|
+werkzeug.routing.BuildError: Could not build url for endpoint '/'. Did you mean 'fulfill_order' instead?
+- changed return redirect(url_for('/')) to return redirect(url_for('home'))
 
+3. 
+does not show pizza
+- guessing its because it was never commited to the database and therefore never created
+- added db.session.commit() after db.session.add(pizza) in the pizza order submit route
+- still not showing no pizza orders to show
+- checking database using db browser: no pizza created
+- deleting the database and redoing process: still none created
+- --added after db.session.commit():
+    print(Pizza.query.all())
+    print(PizzaTopping.query.all())
+4. 
+sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) NOT NULL constraint failed: pizza.order_name
+[SQL: INSERT INTO pizza (order_name, size, crust_type, fulfilled) VALUES (?, ?, ?, ?)]
+[parameters: (None, None, 'THIN', 0)]
+(Background on this error at: http://sqlalche.me/e/13/gkpj)
+- only crust type received
+- checking if names are matching: changed order name and pizza type to match but toppings is correct so issue for that is not the name
+
+5. 
+sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) CHECK constraint failed: toppingtype
+[SQL: INSERT INTO pizza_topping (topping_type, pizza_id) VALUES (?, ?)]
+[parameters: ('P', 1)]
+(Background on this error at: http://sqlalche.me/e/13/gkpj)
+- changed toppings_list = request.form.get('toppings') to toppings_list = request.form.getlist('toppings')
