@@ -41,12 +41,14 @@ def merge_sort(arr):
     while i < len(left_side):
         arr[k] = left_side[i]
         i += 1
+        k += 1
         print(f'SECOND WHILE - k: {k}, -i-: {i}, j: {j}')
         print(f'arr: {arr}')
 
     while j < len(right_side):
-        arr[k] = right_side[i]
+        arr[k] = right_side[j]
         j += 1
+        k += 1
         print(f'SECOND WHILE - k: {k}, i: {i}, -j-: {j}')
         print(f'arr: {arr}')
 
@@ -58,7 +60,8 @@ def binary_search(arr, elem):
   
     while low < high: 
   
-        mid = (high + low) / 2
+        mid = (high + low) // 2
+        print(f'mid: {mid}')
   
         # Check if elem is present at mid 
         if arr[mid] < elem: 
