@@ -15,12 +15,12 @@ _Then I noticed another bug ..._
 
 ## Exercise 1
 
-[[Your answer goes here!]]
+[Exercise 1 md](exercise-1/solutions.md)
 
 ## Exercise 2
 
-[[Your answer goes here!]]
+[Exercise 2 md](exercise-2/notes.md)
 
 ## Exercise 3
 
-[[Your answer goes here!]]
+[Exercise 2 md](exercise-3/notes.md)
